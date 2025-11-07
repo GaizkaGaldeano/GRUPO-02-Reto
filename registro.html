@@ -9,7 +9,6 @@
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
-  <!-- HEADER -->
   <header class="site-header" role="banner">
     <div class="header-inner container">
       <a class="brand" href="index.html" aria-label="DonostiGo, página principal">
@@ -32,18 +31,17 @@
     </div>
   </header>
 
-  <!-- MAIN -->
   <main id="main" class="site-main container" tabindex="-1">
     <h1 class="section-title fade-in">Acceso a DonostiGo</h1>
 
     <section class="auth-tabs-container fade-in">
-      <!-- PESTAÑAS -->
+<!----------------------------------------------- PESTAÑAS ------------------------------------------------------>
       <div class="tabs">
         <button class="tab active" data-target="loginForm">Iniciar sesión</button>
         <button class="tab" data-target="registerForm">Registrarse</button>
       </div>
 
-      <!-- FORMULARIOS -->
+<!----------------------------------------------- FORMULARIOS ------------------------------------------------------>
       <div class="forms">
         <!-- LOGIN -->
         <form id="loginForm" class="auth-form active" novalidate>
@@ -56,8 +54,7 @@
           <button type="submit" class="btn">Iniciar sesión</button>
           <div id="loginMsg" aria-live="polite" class="reserve-msg"></div>
         </form>
-
-        <!-- REGISTRO -->
+<!----------------------------------------------- REGISTRO ------------------------------------------------------>
         <form id="registerForm" class="auth-form" novalidate>
           <label for="regName">Nombre</label>
           <input id="regName" name="regName" type="text" placeholder="Nombre y apellidos" required>
@@ -75,55 +72,49 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="footer-dark">
-    <div class="footer-container">
-      <div class="footer-col">
-        <h3 class="footer-logo">DonostiGo</h3>
-        <p>Soluciones de taxi en Donostia — transparencia y seguridad.</p>
-      </div>
-      <div class="footer-col">
-        <ul>
-          <li><a href="#">Servicios</a></li>
-          <li><a href="#">Precios</a></li>
-          <li><a href="#">Reservas</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <ul>
-          <li><a href="#">Soporte</a></li>
-          <li><a href="#">Centro de ayuda</a></li>
-          <li><a href="política_privacidad.pdf" target="_blank">Política de privacidad</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <ul>
-          <li><a href="#">Sobre nosotros</a></li>
-          <li><a href="#">Contacto</a></li>
-          <li><a href="#">Afiliados</a></li>
-        </ul>
-      </div>
+<!----------------------------------------------- FOOTER ------------------------------------------------------>
+<footer class="footer-dark">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h3 class="footer-logo">DonostiGo</h3>
+      <p>Soluciones de taxi en Donostia — transparencia y seguridad.</p>
     </div>
+
+    <div class="footer-col">
+      <ul>
+        <li><a href="productos.html">Servicios</a></li>
+        <li><a href="reserva.html">Reservas</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <ul>
+        <li><a href="contacto.html">Soporte</a></li>
+        <li><a href="#">Centro de ayuda</a></li>
+        <li><a href="política_privacidad.pdf" target="_blank">Política de privacidad</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <ul>
+        <li><a href="sobreNosotros.html">Sobre nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="sobreNosotros.html#equipo">Afiliados</a></li>
+      </ul>
+    </div>
+  </div>
 
     <hr>
-
-    <div class="footer-social">
-      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-      <a href="#" aria-label="Google"><i class="fab fa-google"></i></a>
-    </div>
 
     <p class="footer-copy">
       © <span id="year"></span> DonostiGo. Todos los derechos reservados.
     </p>
   </footer>
 
-  <!-- SCRIPT -->
+  <!----------------------------------------------- SCRIPT ------------------------------------------------------>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Menú accesible
     const navToggle = document.getElementById('navToggleRegister');
     const navList = document.getElementById('primaryNavRegister');
     navToggle.addEventListener('click', () => {
@@ -132,7 +123,7 @@
       navToggle.setAttribute('aria-expanded', !visible);
     });
 
-    // Cambiar entre pestañas
+            // Cambiar entre pestañas
     const tabs = document.querySelectorAll('.tab');
     const forms = document.querySelectorAll('.auth-form');
 
@@ -146,7 +137,7 @@
       });
     });
 
-    // Validación formularios
+            // Validación formularios
     const registerForm = document.getElementById('registerForm');
     const registerMsg = document.getElementById('registerMsg');
     const loginForm = document.getElementById('loginForm');

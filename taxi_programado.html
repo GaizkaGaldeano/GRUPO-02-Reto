@@ -7,7 +7,7 @@
 
 <link rel="stylesheet" href="styles.css">
 
-<!-- Leaflet -->
+<!----------------------------------------------- Mapa -- Leaflet ------------------------------------------------------>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
@@ -22,14 +22,12 @@
       <img src="logo.png" class="logo">
       <span class="brand-title">DonostiGo</span>
     </a>
-    <nav class="main-nav">
-      <!-- ✅ BOTÓN DEL MENÚ MÓVIL -->
+    <nav class="main-nav">>
       <button id="navToggle" class="nav-toggle" aria-controls="primaryNav" aria-expanded="false">
         <span class="sr-only">Abrir menú</span>
         ☰
       </button>
 
-      <!-- ✅ MENU -->
       <ul id="primaryNav" class="nav-list" data-visible="false">
         <li><a href="index.html">Inicio</a></li>
         <li><a href="productos.html" class="active">Servicios</a></li>
@@ -48,21 +46,21 @@
 
     <form id="formReservado" class="reserve-form">
 
-      <!-- ORIGEN -->
+<!----------------------------------------------- ORIGEN ------------------------------------------------------>
       <label for="origenInput">Dirección de recogida</label>
       <div style="position:relative;">
         <input id="origenInput" type="text" placeholder="Escribe una dirección…" autocomplete="off" required>
         <ul id="suggestionsOrigen"></ul>
       </div>
 
-      <!-- DESTINO -->
+<!----------------------------------------------- DESTINO ------------------------------------------------------>
       <label for="destinoInput">Dirección de destino</label>
       <div style="position:relative;">
         <input id="destinoInput" type="text" placeholder="Escribe una dirección…" autocomplete="off" required>
         <ul id="suggestionsDestino"></ul>
       </div>
 
-      <!-- FECHA -->
+<!----------------------------------------------- FECHA ------------------------------------------------------>
       <label for="hora">Fecha y hora de recogida</label>
       <input id="hora" type="datetime-local" required />
 
@@ -76,11 +74,9 @@
 
   </section>
 </main>
-
+<!----------------------------------------------- SCRIPT ------------------------------------------------------>
 <script>
-  /* ============================
-     MAPA
-  ============================= */
+  /* MAPA */
   const map = L.map('map').setView([43.3183, -1.9812], 14);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19
@@ -99,9 +95,7 @@
   let origenMarker = null;
   let destinoMarker = null;
 
-  /* ============================
-     AUTOCOMPLETADO GENERAL
-  ============================= */
+  /* AUTOCOMPLETADO GENERAL */
   async function buscarDirecciones(query) {
     const bbox = "-2.05,43.26,-1.90,43.35";
     const url =
@@ -119,9 +113,7 @@
     return await res.json();
   }
 
-  /* ============================
-     AUTOCOMPLETADO ORIGEN
-  ============================= */
+  /* AUTOCOMPLETADO ORIGEN */
   const origenInput = document.getElementById("origenInput");
   const suggestionsOrigen = document.getElementById("suggestionsOrigen");
 
@@ -150,9 +142,7 @@
     });
   });
 
-  /* ============================
-     AUTOCOMPLETADO DESTINO
-  ============================= */
+  /* AUTOCOMPLETADO DESTINO */
   const destinoInput = document.getElementById("destinoInput");
   const suggestionsDestino = document.getElementById("suggestionsDestino");
 
@@ -181,9 +171,7 @@
     });
   });
 
-  /* ============================
-     CLICK EN MAPA
-  ============================= */
+  /* CLICK EN MAPA */
   let seleccionando = "origen"; // origen por defecto
 
   map.on("click", async (e) => {
@@ -215,16 +203,11 @@
     }
   });
 
-  /* ============================
-     CAMBIAR ENTRE ORIGEN Y DESTINO
-     (doble clic en los inputs)
-  ============================= */
+  /* CAMBIAR ENTRE ORIGEN Y DESTINO (doble clic en lo que se inserta)*/
   origenInput.addEventListener("focus", () => seleccionando = "origen");
   destinoInput.addEventListener("focus", () => seleccionando = "destino");
 
-  /* ============================
-     ENVIAR FORMULARIO
-  ============================= */
+  /* ENVIAR FORMULARIO */
   document.getElementById("formReservado").addEventListener("submit", e => {
     e.preventDefault();
     const hora = document.getElementById("hora").value;
@@ -253,55 +236,45 @@
   });
 </script>
 
-  <!-- FOOTER -->
-  <footer class="footer-dark">
-    <div class="footer-container">
-      <div class="footer-col">
-        <h3 class="footer-logo">DonostiGo</h3>
-        <p>Soluciones de taxi en Donostia — transparencia y seguridad.</p>
-      </div>
-      <div class="footer-col">
-        <ul>
-          <li><a href="#">Servicios</a></li>
-          <li><a href="#">Precios</a></li>
-          <li><a href="#">Reservas</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <ul>
-          <li><a href="#">Soporte</a></li>
-          <li><a href="#">Centro de ayuda</a></li>
-          <li><a href="política_privacidad.pdf" target="_blank">Política de privacidad</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <ul>
-          <li><a href="#">Sobre nosotros</a></li>
-          <li><a href="#">Contacto</a></li>
-          <li><a href="#">Afiliados</a></li>
-        </ul>
-      </div>
+<!----------------------------------------------- FOOTER ------------------------------------------------------>
+<footer class="footer-dark">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h3 class="footer-logo">DonostiGo</h3>
+      <p>Soluciones de taxi en Donostia — transparencia y seguridad.</p>
     </div>
 
+    <div class="footer-col">
+      <ul>
+        <li><a href="productos.html">Servicios</a></li>
+        <li><a href="reserva.html">Reservas</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <ul>
+        <li><a href="contacto.html">Soporte</a></li>
+        <li><a href="#">Centro de ayuda</a></li>
+        <li><a href="política_privacidad.pdf" target="_blank">Política de privacidad</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <ul>
+        <li><a href="sobreNosotros.html">Sobre nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="sobreNosotros.html#equipo">Afiliados</a></li>
+      </ul>
+    </div>
+  </div>
     <hr>
-
-    <div class="footer-social">
-      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-      <a href="#" aria-label="Google"><i class="fab fa-google"></i></a>
-    </div>
-
-    <p class="footer-copy">
-      © <span id="year"></span> DonostiGo. Todos los derechos reservados.
-    </p>
+    <p class="footer-copy">© <span id="year"></span> DonostiGo. Todos los derechos reservados.</p>
   </footer>
-
-  <!-- SCRIPT -->
+<!----------------------------------------------- SCRIPT ------------------------------------------------------>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Menú accesible
+         // Menú accesible
     const navToggle = document.getElementById('navToggleRegister');
     const navList = document.getElementById('primaryNavRegister');
     navToggle.addEventListener('click', () => {
@@ -310,7 +283,7 @@
       navToggle.setAttribute('aria-expanded', !visible);
     });
 
-    // Cambiar entre pestañas
+          // Cambiar entre pestañas
     const tabs = document.querySelectorAll('.tab');
     const forms = document.querySelectorAll('.auth-form');
 
@@ -324,7 +297,7 @@
       });
     });
 
-    // Validación formularios
+           // Validación formularios
     const registerForm = document.getElementById('registerForm');
     const registerMsg = document.getElementById('registerMsg');
     const loginForm = document.getElementById('loginForm');

@@ -96,12 +96,12 @@
   </button>
 </article>
     </section>
-    <!-- Botón flotante de chat con IA -->
+<!----------------------------------------------- BOTÓN IA ------------------------------------------------------>
 <div id="ai-chat-button">
   💬
 </div>
 
-<!-- Ventana emergente del chat -->
+<!----------------------------------------------- VENTANA CHAT ------------------------------------------------------>
 <div id="ai-chat-window">
   <div id="ai-chat-header">
     <span>Asistente DonostiGo</span>
@@ -118,64 +118,47 @@
 
   </main>
 
-  <!-- 🔹 FOOTER OSCURO Y MODERNO -->
+<!----------------------------------------------- FOOTER ------------------------------------------------------>
  <footer class="footer-dark">
   <div class="footer-container">
-    <!-- LOGO -->
     <div class="footer-col">
       <h3 class="footer-logo">DonostiGo</h3>
       <p>Soluciones de taxi en Donostia — transparencia y seguridad.</p>
     </div>
 
-    <!-- COLUMNA 1 -->
     <div class="footer-col">
       <ul>
-        <li><a href="#">Servicios</a></li>
-        <li><a href="#">Precios</a></li>
-        <li><a href="#">Reservas</a></li>
+        <li><a href="productos.html">Servicios</a></li>
+        <li><a href="reserva.html">Reservas</a></li>
       </ul>
     </div>
 
-    <!-- COLUMNA 2 -->
     <div class="footer-col">
       <ul>
-        <li><a href="#">Soporte</a></li>
+        <li><a href="contacto.html">Soporte</a></li>
         <li><a href="#">Centro de ayuda</a></li>
         <li><a href="política_privacidad.pdf" target="_blank">Política de privacidad</a></li>
       </ul>
     </div>
 
-    <!-- COLUMNA 3 -->
     <div class="footer-col">
       <ul>
-        <li><a href="#">Sobre nosotros</a></li>
-        <li><a href="#">Contacto</a></li>
-        <li><a href="#">Afiliados</a></li>
+        <li><a href="sobreNosotros.html">Sobre nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="sobreNosotros.html#equipo">Afiliados</a></li>
       </ul>
     </div>
   </div>
-
-  <!-- DIVISOR -->
   <hr>
 
-  <!-- REDES SOCIALES -->
-  <div class="footer-social">
-    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-    <a href="#" aria-label="Google"><i class="fab fa-google"></i></a>
-  </div>
-
-  <!-- COPYRIGHT -->
   <p class="footer-copy">
     © <span id="year"></span> DonostiGo. Todos los derechos reservados.
   </p>
 </footer>
-
+<!----------------------------------------------- SCRIPT ------------------------------------------------------>
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
-
 
   <script src="main.js" defer></script>
   <script>
@@ -186,11 +169,11 @@ const chatMessages = document.getElementById('ai-chat-messages');
 const chatInput = document.getElementById('ai-chat-input');
 const chatSend = document.getElementById('ai-chat-send');
 
-// abrir/cerrar chat
+            // abrir/cerrar chat
 chatBtn.onclick = () => chatWindow.style.display = 'flex';
 chatClose.onclick = () => chatWindow.style.display = 'none';
 
-// enviar mensaje
+          // enviar mensaje
 chatSend.onclick = sendMessage;
 chatInput.addEventListener("keypress", e => {
   if (e.key === "Enter") sendMessage();
@@ -200,7 +183,7 @@ function sendMessage() {
   const text = chatInput.value.trim();
   if (!text) return;
 
-  // mensaje del usuario
+          // mensaje del usuario
   const userMsg = document.createElement("div");
   userMsg.className = "ai-message user";
   userMsg.textContent = text;
@@ -208,7 +191,7 @@ function sendMessage() {
 
   chatInput.value = "";
 
-  // respuesta del "bot" (simulada)
+        // respuesta del "bot"
   setTimeout(() => {
     const botMsg = document.createElement("div");
     botMsg.className = "ai-message bot";

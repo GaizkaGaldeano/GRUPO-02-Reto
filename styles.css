@@ -15,67 +15,93 @@
 }
 
 /* ========== BASE ========== */
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   font-family: "Inter", system-ui, sans-serif;
-  background: linear-gradient(180deg, #0c1526 0%, #182b4a 100%);
+  background: linear-gradient(180deg, #0c1526 0%, #182b4a 100%); /*degradado del fondo de un color a otro*/
   color: var(--text);
   line-height: 1.5;
 }
 
-img { max-width: 100%; height: auto; display: block; }
-a { text-decoration: none; color: inherit; }
-.container { max-width: var(--container); margin: 0 auto; padding: 1rem; }
+img { /*formato de la imagenes en general*/
+  max-width: 100%; 
+  height: auto;
+  display: block;
+}
 
-/* ========== NAVBAR (TRANSPARENTE Y CLARO) ========== */
-.site-header {
+a {
+  text-decoration: none; /*esto quita el subrayado*/
+  color: inherit; /*coge el color por defecto*/
+}
+
+.container { /*estilos para los containers, tamaño, margen y paddings*/
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.section-title { /*formato de los titulos de las secciones en general*/
+  text-align: center;
+  color: #62a8ff;
+  font-size: 2.5rem;
+  margin-top: 1rem;
+}
+/* --------------- NAVBAR --------------- */
+.site-header { /*esto es la parte de arriba donde va el menu y el resto, es fijo*/
   position: fixed;
-  top: 0; left: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  z-index: 99999; /* al poner 99999 hacemos que el header este siempre encima del resto*/
-  background: rgba(18, 32, 56, 0.3); /* transparente */
+  z-index: 99999;
+  background: rgba(18, 32, 56, 0.3);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255,255,255,0.1);
   transition: background 0.4s ease;
-  height: var(--header-height); /* facilita la sincronía */
+  height: var(--header-height);
 }
 
-
-.header-inner {
+.header-inner { /*lo que hay dentro del header*/
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: .8rem 1.2rem;
 }
 
-.logo { height: 32px; width: auto; }
-.brand-title { font-weight: 700; color: var(--text); }
+.logo { /*da formato al logo de arriba a la izquierda*/
+  height: 32px;
+  width: auto;
+}
 
-.nav-list {
+.brand-title { /*DonostiGo*/
+  font-weight: 700;
+  color: var(--text);
+}
+
+.nav-list {/*formato de las palabras de el menu*/
   list-style: none;
   display: flex;
   gap: 1rem;
-  margin: 0; padding: 0;
+  margin: 0;
+  padding: 0;
 }
-main.site-main,
-.hero-style {
-  padding-top: calc(var(--header-height) + 1rem); /* +1rem para respiración */
-}
-.nav-list a {
+
+.nav-list a { /*estilo de los enlaces del menu*/
   color: var(--text);
   padding: .45rem .6rem;
   border-radius: 8px;
   transition: color 0.3s ease, background 0.3s ease;
 }
 
-.nav-list a:hover {
+.nav-list a:hover { /*efecto hover de los enlaces del menu*/
   color: var(--accent-2);
   background: rgba(255,255,255,0.08);
 }
 
-.nav-toggle {
+.nav-toggle { /*este es el menu que aparece cuando las pantallas son pequeñas, sino no aparece*/
   display: none;
   background: transparent;
   border: 0;
@@ -83,25 +109,30 @@ main.site-main,
   font-size: 1.6rem;
   cursor: pointer;
 }
-/* 🔹 Botón de inicio de sesión / registro */
-.btn-login {
+
+/*--------------- BOTON DE INICIAR SESION ---------------*/
+.btn-login { /*estilo del boton de iniciar sesion */
   background-color: #0e02bb;
   color: #111;
   padding: 0.5rem 1rem;
   border-radius: 20px;
   font-weight: 600;
-  text-decoration: none;
   transition: background-color 0.3s, transform 0.2s;
   margin-left: 1rem;
 }
 
-.btn-login:hover {
+.btn-login:hover { /*efecto hover del boton de iniciar sesion (cuando pasas el raton por encima)*/
   background-color: #ffc733;
   transform: translateY(-2px);
 }
 
-/* ========== HERO ========== */
-.hero-style {
+/*--------------- EL HERO --------------- */
+main.site-main,
+.hero-style { /*esto es para que el contenido no se quede debajo del header*/
+  padding-top: calc(var(--header-height) + 1rem);
+}
+
+.hero-style { /*estilo de la seccion hero, la primera que se esta*/
   position: relative;
   min-height: 100vh;
   display: flex;
@@ -112,14 +143,14 @@ main.site-main,
   overflow: hidden;
 }
 
-.hero-overlay {
+.hero-overlay { /*esto añade como una capa encima de la imagen para que se vea mas oscuro y se lea mejor*/
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(10, 20, 35, 0.55) 0%, rgba(10, 20, 35, 0.9) 100%);
   z-index: 0;
 }
 
-.hero-content {
+.hero-content { /*esto es el contenido que esta encima de la imagen de los taxis, lo de donostigo, contactanos y asi*/
   position: relative;
   z-index: 2;
   max-width: 800px;
@@ -128,33 +159,33 @@ main.site-main,
   color: #fff;
 }
 
-.hero-subtitle {
+.hero-subtitle { /*estilo del subtitulo ("▶ Tu taxi cuando y donde lo necesites")*/
   color: var(--accent-2);
   font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 
-.hero-heading {
+.hero-heading { /*estilo del titulo, donostigo*/
   font-size: clamp(2.2rem, 6vw, 4rem);
-  font-weight: 800;
-  margin: .5rem 0 1rem;
+  font-weight: 800; /*hace la letra mas gorda*/
+  margin: 0.5rem 0 1rem;
 }
 
-.hero-text {
+.hero-text { /*estilo del texto debajo del titulo ("Movilidad urbana eficiente, sostenible y segura---Reserva tu taxi en segundos y viaja sin complicaciones")*/
   color: #eaf0ff;
   opacity: 0.9;
   margin-bottom: 1.5rem;
   font-size: 1.1rem;
 }
 
-.hero-buttons {
+.hero-buttons { /*organiza los botones de empezar ahora y de contactanos*/
   display: flex;
   justify-content: center;
   gap: 1rem;
 }
 
-.btn {
+.btn { /* le da formato a los botones (color azul con letra blanca y redondeados)*/
   background: var(--accent);
   color: #fff;
   padding: .8rem 1.4rem;
@@ -170,30 +201,30 @@ main.site-main,
   transform: translateY(-3px);
 }
 
-/* ========== SERVICIOS (NUEVO DISEÑO) ========== */
-.servicios-section {
+/* --------------- SERVICIOS --------------- */
+.servicios-section { /*esto es una linea que hay encima de que ofrecemos que es para separar una cosa de otra, en la de inicio(no se ve por el color oscuro)*/
   padding: 5rem 1rem;
   background: var(--surface);
-  border-top: 1px solid rgba(255,255,255,0.05);
+  border-top: 1px solid rgba(255, 0, 0, 0.1);
 }
 
-.servicios-section h2 {
+.servicios-section h2 { /*estilo del titulo que hay en la seccion de servicios en el inicio (que ofrecemos)*/
   text-align: center;
   color: var(--accent-2);
   font-size: 2rem;
   margin-bottom: 2.5rem;
 }
 
-.services-grid {
+.services-grid { /*formato de las tarjetas de los servicios, las que estan en la pestaña de servicios*/
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 2rem;
   margin-top: 2rem;
 }
 
-.service-card {
+.service-card { /*formato de los servicios, de cada uno*/
   background: var(--glass);
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(255, 0, 0, 0.1);
   border-radius: var(--radius);
   overflow: hidden;
   transition: transform .3s ease, box-shadow .3s ease;
@@ -201,51 +232,56 @@ main.site-main,
   padding-bottom: 1.5rem;
 }
 
-.service-card img {
+.service-card img { /*entre las imagenes de los servicios y sus textos hay una linea, este es su formato(no se ve por el color)*/
   width: 100%;
   height: 180px;
   object-fit: cover;
   border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 
-.service-card:hover {
+.service-card:hover { /*el color del hover y hacia donde se mueve (hacia arriba porque es y)*/
   transform: translateY(-8px);
   box-shadow: 0 10px 25px rgba(0,0,0,0.4);
 }
 
-.servicio-card h3 {
+.service-card h3 { /*formato de los titulos de los servicios (Reserva instantánea, Comparte trayecto y Conductores verificados), no son los de la pestaña de servicios sino los de la principal*/
+  margin-top: 1rem;
   margin-bottom: .5rem;
-  color: var(--text);
+  color: var(--accent-2);
+  font-size: 1.2rem;
 }
 
-.servicio-card p {
-  font-size: .95rem;
-  color: var(--muted);
+.service-card p { /*formato de los textos debajo de los servicios en la pagina principal y de la pagina servicios, ambos*/
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  padding: 0 1rem;
 }
-.services-hero {
+
+/* --------------- SERVICIOS  --------------- */
+.services-hero { /*en la pagina de servicios al lado de los servicios hay un texto, este es su estilo ("Elige tu forma de moverte ...")*/
   position: relative;
   background: url("logo.jpg") center/cover no-repeat;
   color: white;
   text-align: center;
-  padding: 2rem 1rem 5rem; /* antes era 6rem — aumentamos margen superior */
-  margin-top: 70px; /* compensa el header fijo */
+  padding: 2rem 1rem 5rem;
+  margin-top: 70px;
 }
 
-
-.services-hero .overlay {
+.services-hero .overlay { /*fondo del cuadro donde esta "elige tu forma de moverte" en la pestaña de servicios*/
   position: absolute;
   inset: 0;
   background: rgba(0,0,0,0.5);
 }
 
-.services-hero .content {
+.services-hero .content { 
   position: relative;
   z-index: 1;
   max-width: 700px;
   margin: 0 auto;
 }
 
-button.btn-outline {
+button.btn-outline { /*estilo de los botones de cada servicio*/
   background: transparent;
   color: #007bff;
   border: 2px solid #007bff;
@@ -256,133 +292,13 @@ button.btn-outline {
   transition: all 0.3s ease;
 }
 
-button.btn-outline:hover {
+button.btn-outline:hover {/*formato de los botones de los servicios cuando se pone el raton encima*/
   background-color: #007bff;
   color: #fff;
 }
 
-
-
-  /* ========== RESPONSIVE ========== */
-@media (max-width: 720px) {
-  .nav-toggle { display: inline-flex; }
-  .nav-list {
-    position: fixed;
-    top: 70px;
-    right: 1rem;
-    background: rgba(15, 22, 35, 0.95);
-    flex-direction: column;
-    padding: 1rem;
-    border-radius: 12px;
-    gap: .6rem;
-    transform: scale(.98);
-    opacity: 0;
-    pointer-events: none;
-    transition: all .3s ease;
-  }
-  .nav-list[data-visible="true"] {
-    opacity: 1; pointer-events: auto; transform: scale(1);
-  }
-  .hero-buttons { flex-direction: column; }
-}
-
-
-/* ========== FOOTER OSCURO Y MODERNO ========== */
-
-.footer-dark {
-  background: linear-gradient(180deg, #0c1526 0%, #182b4a 100%);
-  color: #cfd8f5; /* texto claro */
-  text-align: center;
-  font-family: "Poppins", sans-serif;
-  padding: 60px 20px;
-  border-top: 1px solid rgba(255,255,255,0.1);
-}
-
-.footer-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 50px;
-  margin-bottom: 40px;
-}
-
-.footer-col {
-  min-width: 150px;
-}
-
-.footer-logo {
-  color: #62a8ff; /* acento azul */
-  font-size: 1.4rem;
-  font-weight: bold;
-  margin-bottom: 0.5rem;
-}
-
-.footer-col p {
-  font-size: 0.9rem;
-  color: #b3bbcc; /* gris suave */
-  margin-top: 0;
-}
-
-.footer-col ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.footer-col ul li {
-  margin-bottom: 0.5rem;
-}
-
-.footer-col a {
-  color: #cfd8f5;
-  text-decoration: none;
-  font-size: 0.9rem;
-  transition: color 0.3s;
-}
-
-.footer-col a:hover {
-  color: #62a8ff;
-}
-
-.footer-dark hr {
-  border: 0;
-  border-top: 1px solid rgba(255,255,255,0.15);
-  margin: 30px auto;
-  width: 80%;
-}
-
-.footer-social {
-  margin-bottom: 20px;
-}
-
-.footer-social a {
-  color: #cfd8f5;
-  font-size: 1.1rem;
-  margin: 0 10px;
-  transition: color 0.3s;
-}
-
-.footer-social a:hover {
-  color: #62a8ff;
-}
-
-.footer-copy {
-  color: #a0b0d5; /* gris-azulado suave */
-  font-size: 0.85rem;
-}
-
-/* RESPONSIVO */
-@media (max-width: 768px) {
-  .footer-container {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-
-
-/* === CONTACTO CENTRADO === */
-.contact-grid {
+/* --------------- CONTACTO --------------- */
+.contact-grid { /*formato del cuadro de contacto (color, borde, sombra...)*/
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -397,15 +313,7 @@ button.btn-outline:hover {
   animation: fadeUp 0.8s var(--transition) forwards;
 }
 
-/* Centrar el título y mejorar su contraste */
-.section-title {
-  text-align: center;
-  color: var(--accent-2);
-  font-size: 2.2rem;
-  margin-bottom: 1rem;
-}
 
-/* === Formularios: mejor equilibrio visual === */
 .contact-form label {
   font-weight: 600;
   margin-bottom: .3rem;
@@ -413,82 +321,104 @@ button.btn-outline:hover {
 }
 
 .contact-form input,
-.contact-form textarea {
+.contact-form textarea { /*formato de los cuadros donde se escribe en contacto*/
   width: 100%;
   margin-bottom: 1.2rem;
   padding: 0.8rem;
   border-radius: var(--radius);
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.2); /*borde de los cuadros*/
   background: var(--glass-2);
-  color: var(--text);
+  color: var(--text); /*color del texto que se escribe*/
   transition: border-color var(--transition), transform var(--transition);
 }
 
 .contact-form input:focus,
-.contact-form textarea:focus {
+.contact-form textarea:focus { /*formato de los cuadros donde se escribe en contacto cuando se hace click en ellos*/
   border-color: var(--accent);
   outline: none;
   transform: scale(1.02);
 }
 
-/* === Botón más centrado y visible === */
 .contact-form .btn {
   display: block;
   margin: 1rem auto 0;
   padding: 0.9rem 1.8rem;
 }
 
-/* === Responsivo === */
-@media (max-width: 600px) {
-  .contact-grid {
-    padding: 1.5rem;
-    margin: 1rem;
-  }
-}
-/* ========== SERVICIOS (MEJORAS ADICIONALES) ========== */
-.service-card h3 {
-  margin-top: 1rem;
-  margin-bottom: 0.5rem;
-  color: var(--accent-2);
-  font-size: 1.2rem;
-}
-
-.service-card p {
-  color: var(--text);
-  font-size: 0.95rem;
-  line-height: 1.4;
-  padding: 0 1rem;
-}
-
-/* ========== MAPA MÁS PEQUEÑO Y CENTRADO ========== */
+/* --------------- MAPA --------------- */
 .map-preview {
-  position: relative;  
-  z-index: 0;          
-  margin: 2rem auto;   
+  position: relative;
+  z-index: 0;
+  margin: 2rem auto;
 }
 
-.map-preview #map {
-  width: 100%;        
-  height: 500px;       
+.map-preview #map { /*formato del mapa*/
+  width: 100%;
+  height: 500px;
   border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid rgba(255, 0, 0, 0.1);
   box-shadow: 0 6px 20px rgba(0,0,0,0.3);
 }
 
-/* ========== MAPA RESPONSIVO ========== */
-@media (max-width: 720px) {
-  .map-preview #map {
-    width: 100%;       
-    height: 250px;     
-  }
+#map { 
+  width: 100%;
+  height: 400px;
+  margin-top: 20px;
+  border-radius: 10px;
+  position: relative;
 }
 
+#suggestions { /*formato del autorrelleno de texto (esto esta en servicios)*/
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: #0c1526;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  position: absolute;
+  z-index: 9999;
+  width: 90%;
+  max-height: 150px;
+  overflow-y: auto;
+}
 
-/* === PESTAÑAS LOGIN / REGISTRO === */
-.auth-tabs-container {
+#suggestions li { /*formato de lo que separa cada sugerencia*/
+  padding: 8px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+#suggestions li:last-child {
+  border-bottom: none;
+}
+
+#suggestions li:hover {
+  background: #eee;
+}
+
+/* --------------- RESERVA --------------- */
+.reserve-form {
+  position: relative;
+  z-index: 5000;
+}
+
+.reserve-form select {
+  position: relative;
+  z-index: 6000;
+}
+
+.reserve-msg { /*formato del mensaje que sale cuando se hace una reserva*/
+  margin-top: 0.5rem;
+  font-weight: bold;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #62a8ff;
+}
+/* --------------- INICIAR SESION --------------- */
+.auth-tabs-container { /*formato del container de iniciar sesion*/
   max-width: 400px;
   margin: 2rem auto 4rem;
-  background: rgba(255,255,255,0.08);
+  background: rgba(255, 0, 0, 0.08);
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 12px;
   padding: 1.5rem;
@@ -496,14 +426,14 @@ button.btn-outline:hover {
   animation: fadeUp 0.8s 300ms forwards;
 }
 
-.tabs {
+.tabs {/*la linea que esta en el container debajo de iniciar sesion y registrarse*/
   display: flex;
   justify-content: space-around;
   margin-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(255,255,255,0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.tab {
+.tab { /*esto le da formato a la pestaña en la que no estas, si estas en iniciar sesion se la da a registrarse y viceversa*/
   flex: 1;
   padding: 0.75rem 0;
   text-align: center;
@@ -511,18 +441,23 @@ button.btn-outline:hover {
   font-weight: 600;
   background: transparent;
   border: none;
-  color: #b3bbcc;
+  color: #0051ff;
   transition: color 0.3s, border-bottom 0.3s;
   border-bottom: 3px solid transparent;
 }
 
-.tab.active {
+.tab.active {/*color de la pestaña en la que estas*/
   color: #62a8ff;
   border-bottom: 3px solid #62a8ff;
 }
 
-.forms .auth-form { display: none; }
-.forms .auth-form.active { display: block; }
+.forms .auth-form {
+  display: none;
+}
+
+.forms .auth-form.active {
+  display: block;
+}
 
 .auth-form label {
   font-weight: 600;
@@ -530,24 +465,24 @@ button.btn-outline:hover {
   display: inline-block;
 }
 
-.auth-form input {
+.auth-form input { /*esto le da formato a donde se escribe, la letra el fondo y asi*/
   width: 100%;
   margin-bottom: 1.2rem;
   padding: 0.8rem;
   border-radius: 12px;
   border: 1px solid rgba(255,255,255,0.2);
   background: rgba(255,255,255,0.03);
-  color: #f6f8fb;
+  color: #0065fc;
   transition: border-color 0.3s, transform 0.3s;
 }
 
-.auth-form input:focus {
+.auth-form input:focus { /*esto es el formato del borde donde se escribe*/
   border-color: #2f7fff;
   outline: none;
   transform: scale(1.02);
 }
 
-.auth-form button {
+.auth-form button {/*formato del boton de registrarse*/
   display: block;
   margin: 1rem auto 0;
   padding: 0.9rem 1.8rem;
@@ -560,120 +495,21 @@ button.btn-outline:hover {
   transition: all 0.3s ease;
 }
 
-.auth-form button:hover {
+.auth-form button:hover {/*formato del boton de registrarse al poner el raton por*/
   background: #62a8ff;
   transform: translateY(-3px);
 }
 
-.reserve-msg {
-  margin-top: 0.5rem;
-  font-weight: bold;
-  text-align: center;
-  font-size: 0.95rem;
-  color: #62a8ff;
-}
-
-/* RESPONSIVO */
-@media (max-width: 600px) {
-  .auth-tabs-container {
-    padding: 1rem;
-    margin: 1rem auto 3rem;
-  }
-
-  .tabs {
-    flex-direction: column;
-    gap: 0.5rem;
-    border-bottom: none;
-  }
-
-  .tab {
-    border-bottom: none;
-    background: rgba(255,255,255,0.05);
-    border-radius: 12;
-  }
-}
 
 
-/* === SOBRE NOSOTROS MEJORADO === */
-
+/* --------------- SOBRE NOSOTROS --------------- */
 .container {
   width: min(1200px, 90%);
   margin: 0 auto;
 }
 
-/* --- TÍTULOS --- */
-.section-title {
-  text-align: center;
-  color: #62a8ff;
-  font-size: 2.5rem;
-  margin-top: 1rem;
-}
 
-.section-subtitle {
-  text-align: center;
-  color: #9da6bb;
-  margin-bottom: 4rem;
-}
-
-/* --- SECCIONES --- */
-.about-section {
-  padding: 4rem 0;
-  border-bottom: 1px solid rgba(255,255,255,0.05);
-}
-
-.about-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4rem;
-  width: min(1100px, 90%);
-  margin: 0 auto;
-}
-
-.about-section.reverse .about-content {
-  flex-direction: row-reverse;
-}
-
-/* Texto */
-.about-content .text {
-  flex: 1;
-  min-width: 320px;
-}
-
-.about-content .text h2 {
-  color: #62a8ff;
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
-}
-
-.about-content .text p {
-  margin-bottom: 1.2rem;
-  color: #bfc6d8;
-  line-height: 1.75;
-  max-width: 520px;
-}
-
-/* Imagen */
-.about-content .image {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-}
-
-.about-content .image img {
-  width: 90%;
-  max-width: 420px;
-  border-radius: 20px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
-  object-fit: cover;
-  transition: transform 0.3s ease;
-}
-
-.about-content .image img:hover {
-  transform: scale(1.03);
-}
-
-/* --- INTRO CON FOTO --- */
+/* Intro */
 .about-intro {
   position: relative;
   height: 60vh;
@@ -699,26 +535,83 @@ button.btn-outline:hover {
   width: min(900px, 90%);
 }
 
-.about-intro .section-title {
+.about-intro .section-title { /*texto "sobre nosotros"*/
   font-size: 2.8rem;
   color: #62a8ff;
   margin-bottom: 1rem;
 }
 
-.about-intro .section-subtitle {
-  color: #cdd3e0;
+.about-intro .section-subtitle { /*texto debajo del titulo "sobre nosotros"*/
+  color: #ffffff;
   font-size: 1.1rem;
 }
 
-/* --- EQUIPO --- */
-.team-section {
+.about-section { /*linea que separa las secciones(no se ve por el color oscuro)*/ 
+  padding: 4rem 0;
+  border-bottom: 1px solid rgba(255, 4, 4, 0.05);
+}
+
+
+/*Nuestra historia y Misión y visión*/
+.about-content { /*formato del contenido de sobre nosotros (imagen y texto)*/
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  width: min(1100px, 90%);
+  margin: 0 auto;
+}
+
+.about-section.reverse .about-content {
+  flex-direction: row-reverse;
+}
+
+.about-content .text {
+  flex: 1;
+  min-width: 320px;
+}
+
+.about-content .text h2 { /*formato de los titulos: Nuestra historia y Misión y visión*/
+  color: #62a8ff;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.about-content .text p { /*formato de los textos debajo de los titulos en sobre nosotros*/
+  margin-bottom: 1.2rem;
+  color: #d8c3bf;
+  line-height: 1.75;
+  max-width: 520px;
+}
+
+.about-content .image { 
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.about-content .image img { /*formato de las imagenes en sobre nosotros*/
+  width: 90%;
+  max-width: 420px;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.about-content .image img:hover { 
+  transform: scale(1.03);
+}
+
+/* Equipo */
+.team-section { /*linea que separa las secciones(no se ve por el color oscuro)*/
   padding: 5rem 0 6rem;
   text-align: center;
   width: min(1100px, 90%);
   margin: 0 auto;
 }
 
-.team-grid {
+.team-grid { 
   display: flex;
   justify-content: center;
   gap: 2rem;
@@ -726,8 +619,8 @@ button.btn-outline:hover {
   margin-top: 2rem;
 }
 
-.team-card {
-  background: rgba(255,255,255,0.08);
+.team-card { /*formato de los contenedores del equipo*/
+  background: rgba(245, 4, 4, 0.08);
   border-radius: 12px;
   padding: 1.5rem;
   max-width: 300px;
@@ -739,7 +632,7 @@ button.btn-outline:hover {
   align-items: center;
 }
 
-.team-card img {
+.team-card img { /*formato de las imagenes del equipo*/
   width: 150px;
   height: 150px;
   border-radius: 50%;
@@ -748,13 +641,13 @@ button.btn-outline:hover {
   border: 2px solid rgba(98,168,255,0.5);
 }
 
-.team-card h3 {
+.team-card h3 { /*formato de los nombres (Uxue, gaizka, Eduardo)*/
   color: #62a8ff;
   margin-bottom: 0.5rem;
 }
 
-.team-card p {
-  color: #b3bbcc;
+.team-card p { /*formato de las descripciones de cada uno*/
+  color: #ffffff;
   font-size: 0.95rem;
   line-height: 1.4;
 }
@@ -764,23 +657,77 @@ button.btn-outline:hover {
   box-shadow: 0 12px 30px rgba(0,0,0,0.5);
 }
 
-/* --- RESPONSIVE --- */
-@media (max-width: 900px) {
-  .about-content {
-    flex-direction: column;
-    text-align: center;
-    gap: 2rem;
-  }
+/* --------------- FOOTER --------------- */
+.footer-dark { /*formato del footer (degradado de fondo, color de letra, padding...)*/
+  background: linear-gradient(180deg, #0c1526 0%, #182b4a 100%);
+  color: #f5d7cf;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  padding: 60px 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
 
-  .about-content .image img {
-    width: 100%;
-    max-width: 350px;
-  }
+.footer-container { /*organiza las columnas del footer(donostigo, servicios, soporte, sobre nosotros)*/
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 50px;
+  margin-bottom: 40px;
+}
+
+.footer-col { /*formato de cada columna del footer*/
+  min-width: 150px;
+}
+
+.footer-logo { /*formato de la palabra donostigo en el footer*/
+  color: #62a8ff;
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.footer-col p { /*formato de los textos debajo de cada titulo en el footer*/
+  font-size: 0.9rem;
+  color: #ccbbb3;
+  margin-top: 0;
+}
+
+.footer-col ul { /*formato de las listas del footer (los enlaces)*/
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-col ul li { 
+  margin-bottom: 0.5rem;
+}
+
+.footer-col a { /*formato de los enlaces del footer*/
+  color: #cfd8f5;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover { /*formato de los enlaces del footer al poner el raton por encima*/
+  color: #62a8ff;
+}
+
+.footer-dark hr { /*formato de la linea que hay en el footer*/
+  border: 0;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  margin: 30px auto;
+  width: 80%;
 }
 
 
-/* Botón flotante */
-#ai-chat-button {
+.footer-copy { /*formato del texto de derechos reservados*/
+  color: #a0b0d5;
+  font-size: 0.85rem;
+}
+
+/* --------------- CHAT AI --------------- */
+#ai-chat-button { /*formato del boton flotante de chat que esta a la derecha*/
   position: fixed;
   bottom: 25px;
   right: 25px;
@@ -799,12 +746,11 @@ button.btn-outline:hover {
   z-index: 9999;
 }
 
-#ai-chat-button:hover {
+#ai-chat-button:hover { 
   transform: scale(1.1);
 }
 
-/* Ventana de chat */
-#ai-chat-window {
+#ai-chat-window { /*formato de la ventana del chat*/
   position: fixed;
   bottom: 100px;
   right: 25px;
@@ -819,7 +765,7 @@ button.btn-outline:hover {
   z-index: 10000;
 }
 
-#ai-chat-header {
+#ai-chat-header { /*formato de la cabecera del chat*/ 
   background-color: #007bff;
   color: white;
   padding: 12px;
@@ -829,7 +775,7 @@ button.btn-outline:hover {
   align-items: center;
 }
 
-#ai-chat-header button {
+#ai-chat-header button { /*formato del boton de cerrar el chat, la x de arriba a la derecha*/
   background: transparent;
   border: none;
   color: white;
@@ -837,41 +783,41 @@ button.btn-outline:hover {
   cursor: pointer;
 }
 
-#ai-chat-messages {
+#ai-chat-messages { /*formato del area de mensajes del chat*/
   flex: 1;
   padding: 10px;
   overflow-y: auto;
   font-size: 14px;
 }
 
-.ai-message {
+.ai-message { /*formato de cada mensaje del chat*/
   margin-bottom: 10px;
   line-height: 1.4;
 }
 
-.ai-message.user {
+.ai-message.user { /*formato de los mensajes del usuario (los que escribes y envias al chat/al bot) cuando se envian y salen el el chat*/
   text-align: right;
-  color: #333;
+  color: #030303;
 }
 
-.ai-message.bot {
+.ai-message.bot { /*formato de los mensajes del bot (los que te responde la ia) y salen en el chat*/
   text-align: left;
   color: #007bff;
 }
 
-#ai-chat-input-area {
+#ai-chat-input-area { /*formato de la linea donde se escribe el mensaje*/
   display: flex;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid #007bff;
 }
 
-#ai-chat-input {
+#ai-chat-input { /*formato del cuadro donde se escribe el mensaje*/
   flex: 1;
   padding: 8px;
   border: none;
   outline: none;
 }
 
-#ai-chat-send {
+#ai-chat-send { /*formato del boton de enviar mensaje*/
   background-color: #007bff;
   color: white;
   border: none;
@@ -879,52 +825,82 @@ button.btn-outline:hover {
   cursor: pointer;
 }
 
+/* --------------- RESPONSIVE --------------- */
+@media (max-width: 720px) { 
+  .nav-toggle {
+    display: inline-flex;
+  }
 
-/* === Mapa === */
-#map {
-    width: 100%;
-    height: 400px;
-    margin-top: 20px;
-    border-radius: 10px;
-    position: relative;
+  .nav-list { /*formato del menu cuando la pantalla es pequeña*/
+    position: fixed;
+    top: 70px;
+    right: 1rem;
+    background: rgba(15, 22, 35, 0.95);
+    flex-direction: column;
+    padding: 1rem;
+    border-radius: 12px;
+    gap: .6rem;
+    transform: scale(.98);
+    opacity: 0;
+    pointer-events: none;
+    transition: all .3s ease;
+  }
+
+  .nav-list[data-visible="true"] { /*formato para la pantalla al ser pequeña que se vea el menu*/
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+
+  .hero-buttons { /*formato para que el menu se vea en columna*/
+    flex-direction: column;
+  }
+
+  .map-preview #map { /*formato hacer el mapa mas pequeño en pantallas mas pequeñas*/
+    height: 250px;
+  }
 }
 
-/* === Autocompletado de direcciones === */
-#suggestions {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    background: white;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    position: absolute;
-    z-index: 9999;
-    width: 90%;
-    max-height: 150px;
-    overflow-y: auto;
+@media (max-width: 768px) { /*formato para el footer*/
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
-#suggestions li {
-    padding: 8px;
-    cursor: pointer;
-    border-bottom: 1px solid #eee;
-}
+@media (max-width: 600px) { /*formato del cuadro de contacto en pantallas pequeñas*/
+  .contact-grid {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
 
-#suggestions li:last-child {
+  .auth-tabs-container { 
+    padding: 1rem;
+    margin: 1rem auto 3rem;
+  }
+
+  .tabs { 
+    flex-direction: column;
+    gap: .5rem;
     border-bottom: none;
+  }
+
+  .tab { 
+    border-bottom: none;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12;
+  }
 }
 
-#suggestions li:hover {
-    background: #eee;
-}
+@media (max-width: 900px) { /*formato de sobre nosotros en pantallas pequeñas*/
+  .about-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
 
-/* Hace que el formulario quede por encima del mapa */
-.reserve-form {
-    position: relative;
-    z-index: 5000;
-}
-
-.reserve-form select {
-    position: relative;
-    z-index: 6000;
+  .about-content .image img { 
+    width: 100%;
+    max-width: 350px;
+  }
 }

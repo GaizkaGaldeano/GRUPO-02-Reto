@@ -15,13 +15,11 @@
         <span class="brand-title">DonostiGo</span>
       </a>
       <nav class="main-nav">
-      <!-- ✅ BOTÓN DEL MENÚ MÓVIL -->
       <button id="navToggle" class="nav-toggle" aria-controls="primaryNav" aria-expanded="false">
         <span class="sr-only">Abrir menú</span>
         ☰
       </button>
 
-      <!-- ✅ MENU -->
       <ul id="primaryNav" class="nav-list" data-visible="false">
         <li><a href="index.html">Inicio</a></li>
         <li><a href="productos.html" class="active">Servicios</a></li>
@@ -40,7 +38,7 @@
   </div>
 </section>
 
-    <!-- HISTORIA -->
+<!----------------------------------------------- HISTORIA  ------------------------------------------------------>
     <section class="about-section">
       <div class="about-content">
         <div class="text">
@@ -59,7 +57,7 @@
     </section>
 
 
-    <!-- MISIÓN Y VISIÓN -->
+<!----------------------------------------------- MISIÓN VISIÓN ------------------------------------------------------>
     <section class="about-section">
       <div class="about-content">
         <div class="text">
@@ -77,37 +75,37 @@
       </div>
     </section>
 
-   <!-- SECCIÓN EQUIPO -->
-<section class="team-section fade-in">
+<!----------------------------------------------- EQUIPO ------------------------------------------------------>>
+<section id="equipo" class="team-section fade-in">
   <div class="team-grid">
-    <!-- UXUE -->
+                                               <!-- UXUE -->
     <div class="team-card">
       <img src="Uxue.jpg" alt="UXUE">
       <h3>UXUE, 24 años</h3>
       <p>Se encarga de la arquitectura y la lógica de DonostiGo, asegurando que la aplicación sea funcional y fácil de usar. Le apasiona crear soluciones eficientes y mejorar la experiencia de los usuarios.</p>
     </div>
 
-    <!-- GAIZKA -->
+                                              <!-- GAIZKA -->
     <div class="team-card">
       <img src="gaizka.jpg" alt="GAIZKA">
       <h3>GAIZKA, 20 años</h3>
       <p> Se centra en el frontend y en que la aplicación sea atractiva e intuitiva. Combina creatividad y código para que DonostiGo sea fácil y agradable de usar.</p>
     </div>
 
-    <!-- EDU -->
+                                                <!-- EDU -->
     <div class="team-card">
       <img src="edu.jpg" alt="EDU">
-      <h3>EDUA, 21 años</h3>
+      <h3>EDUARDO, 21 años</h3>
       <p>Se ocupa del backend y de que todo funcione de forma estable y segura. Le gusta resolver problemas y optimizar la app para que los usuarios tengan una experiencia fluida.</p>
     </div>
   </div>
 </section>
-<!-- Botón flotante de chat con IA -->
+
 <div id="ai-chat-button">
   💬
 </div>
 
-<!-- Ventana emergente del chat -->
+
 <div id="ai-chat-window">
   <div id="ai-chat-header">
     <span>Asistente DonostiGo</span>
@@ -124,33 +122,41 @@
 
   </main>   
   
-    <!-- FOOTER -->
-
-  <footer class="footer-dark">
-    <div class="footer-container">
-      <div class="footer-col">
-        <h3 class="footer-logo">DonostiGo</h3>
-        <p>Soluciones de taxi en Donostia — transparencia y seguridad.</p>
-      </div>
-      <div class="footer-col">
-        <ul>
-          <li><a href="#">Servicios</a></li>
-          <li><a href="#">Precios</a></li>
-          <li><a href="#">Reservas</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <ul>
-          <li><a href="#">Soporte</a></li>
-          <li><a href="#">Centro de ayuda</a></li>
-          <li><a href="política_privacidad.pdf" target="_blank">Política de privacidad</a></li>
-        </ul>
-      </div>
+<!----------------------------------------------- FOOTER ------------------------------------------------------>
+<footer class="footer-dark">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h3 class="footer-logo">DonostiGo</h3>
+      <p>Soluciones de taxi en Donostia — transparencia y seguridad.</p>
     </div>
+
+    <div class="footer-col">
+      <ul>
+        <li><a href="productos.html">Servicios</a></li>
+        <li><a href="reserva.html">Reservas</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <ul>
+        <li><a href="contacto.html">Soporte</a></li>
+        <li><a href="#">Centro de ayuda</a></li>
+        <li><a href="política_privacidad.pdf" target="_blank">Política de privacidad</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <ul>
+        <li><a href="sobreNosotros.html">Sobre nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="sobreNosotros.html#equipo">Afiliados</a></li>
+      </ul>
+    </div>
+  </div>
     <hr>
     <p class="footer-copy">© <span id="year"></span> DonostiGo. Todos los derechos reservados.</p>
   </footer>
-
+<!----------------------------------------------- SCRIPT ------------------------------------------------------>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
@@ -162,11 +168,11 @@ const chatMessages = document.getElementById('ai-chat-messages');
 const chatInput = document.getElementById('ai-chat-input');
 const chatSend = document.getElementById('ai-chat-send');
 
-// abrir/cerrar chat
+          // abrir/cerrar chat
 chatBtn.onclick = () => chatWindow.style.display = 'flex';
 chatClose.onclick = () => chatWindow.style.display = 'none';
 
-// enviar mensaje
+          // enviar mensaje
 chatSend.onclick = sendMessage;
 chatInput.addEventListener("keypress", e => {
   if (e.key === "Enter") sendMessage();
@@ -176,7 +182,7 @@ function sendMessage() {
   const text = chatInput.value.trim();
   if (!text) return;
 
-  // mensaje del usuario
+          // mensaje del usuario
   const userMsg = document.createElement("div");
   userMsg.className = "ai-message user";
   userMsg.textContent = text;
@@ -184,7 +190,7 @@ function sendMessage() {
 
   chatInput.value = "";
 
-  // respuesta del "bot" (simulada)
+          // respuesta del "bot" (simulada)
   setTimeout(() => {
     const botMsg = document.createElement("div");
     botMsg.className = "ai-message bot";

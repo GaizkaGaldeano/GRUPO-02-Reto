@@ -79,6 +79,65 @@
   </section>
 </main>
 
+<!----------------------------------------------- FOOTER ------------------------------------------------------>
+
+<footer class="footer-dark">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h3 class="footer-logo">DonostiGo</h3>
+      <p>Soluciones de taxi en Donostia — transparencia y seguridad.</p>
+    </div>
+
+    <div class="footer-col">
+      <ul>
+        <li><a href="productos.html">Servicios</a></li>
+        <li><a href="reserva.html">Reservas</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <ul>
+        <li><a href="contacto.html">Soporte</a></li>
+        <li><a href="#">Centro de ayuda</a></li>
+        <li><a href="política_privacidad.pdf" target="_blank">Política de privacidad</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <ul>
+        <li><a href="sobreNosotros.html">Sobre nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="sobreNosotros.html#equipo">Afiliados</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <hr>
+
+  <p class="footer-copy">
+    © <span id="year"></span> DonostiGo. Todos los derechos reservados.
+  </p>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+<!----------------------------------------------- script ------------------------------------------------------>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const navToggle = document.getElementById("navToggle");
+  const navList = document.getElementById("primaryNav");
+
+  if (navToggle && navList) {
+    navToggle.addEventListener("click", () => {
+      const visible = navList.dataset.visible === "true";
+      navList.dataset.visible = visible ? "false" : "true";
+      navToggle.setAttribute("aria-expanded", !visible);
+    });
+  }
+});
+</script>
 <script>
                    /* MAPA */
   const map = L.map('map').setView([43.3183, -1.9812], 14);
@@ -239,59 +298,5 @@
     }
   });
 </script>
-
-
-<footer class="footer-dark">
-  <div class="footer-container">
-    <div class="footer-col">
-      <h3 class="footer-logo">DonostiGo</h3>
-      <p>Soluciones de taxi en Donostia — transparencia y seguridad.</p>
-    </div>
-
-    <div class="footer-col">
-      <ul>
-        <li><a href="#">Servicios</a></li>
-        <li><a href="#">Precios</a></li>
-        <li><a href="#">Reservas</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <ul>
-        <li><a href="#">Soporte</a></li>
-        <li><a href="#">Centro de ayuda</a></li>
-        <li><a href="política_privacidad.pdf" target="_blank">Política de privacidad</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <ul>
-        <li><a href="#">Sobre nosotros</a></li>
-        <li><a href="#">Contacto</a></li>
-        <li><a href="#">Afiliados</a></li>
-      </ul>
-    </div>
-  </div>
-
-  <hr>
-
-  <div class="footer-social">
-    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-    <a href="#" aria-label="Google"><i class="fab fa-google"></i></a>
-  </div>
-
-  <p class="footer-copy">
-    © <span id="year"></span> DonostiGo. Todos los derechos reservados.
-  </p>
-</footer>
-
-<script>
-  document.getElementById("year").textContent = new Date().getFullYear();
-</script>
-
-<!----------------------------------------------- script menu movil ------------------------------------------------------>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const navToggle
+</body>
+</html>
