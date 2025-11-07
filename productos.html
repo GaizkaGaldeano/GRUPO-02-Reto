@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DonostiGo — Servicios</title>
+  <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="taxi.png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="DonostiGo, página principal">
+  <img src="logo.png" alt="Logo de DonostiGo" class="logo">
+  <span class="brand-title">DonostiGo</span>
+</a>
+
+      <nav class="main-nav" role="navigation" aria-label="Menú principal">
+         <button id="navToggle" class="nav-toggle" aria-controls="primaryNav" aria-expanded="false">
+            <span class="sr-only">Abrir menú</span>
+            ☰
+          </button>
+
+         <ul id="primaryNav" class="nav-list" data-visible="false">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="productos.html">Servicios</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="reserva.html" class="btn-outline">Reservar</a></li>
+            <li><a href="registro.html" class="btn-login">Iniciar sesión</a></li>
+          </ul>
+       </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-main container">
+    <h1 class="section-title">Servicios</h1>
+
+    <section id="servicesList" class="services-grid" aria-live="polite">
+      <section class="services-hero">
+  <div class="overlay"></div>
+  <div class="content">
+    <h1>Elige tu forma de moverte</h1>
+    <p>Servicios pensados para cada tipo de viaje — rápido, compartido o programado.</p>
+  </div>
+</section>
+      <article class="service-card" data-type="standard">
+  <img src="taxi2.jpg" alt="Taxi estándar DonostiGo">
+  <h2>Taxi Estándar</h2>
+  <p>Servicio rápido para tus desplazamientos urbanos.</p>
+  <p class="muted">Precio estimado: desde 5€</p>
+  <button class="btn-outline" onclick="window.location.href='reserva.html'">
+    Reservar
+  </button>
+</article>
+
+
+<article class="service-card" data-type="shared">
+  <img src="viajando-juntos.jpg" alt="Taxi compartido DonostiGo">
+  <h2>Viaje Compartido</h2>
+  <p>Comparte trayecto y reduce el coste y la huella.</p>
+  <p class="muted">Ahorra hasta 40%</p>
+  <button class="btn-outline" onclick="window.location.href='compartir_taxi.html'">
+    Compartir trayecto
+  </button>
+</article>
+
+<article class="service-card" data-type="airport">
+  <img src="aeropuerto.jpg" alt="Taxi aeropuerto DonostiGo">
+  <h2>Traslados Aeropuerto</h2>
+  <p>Servicio programado con tarifa fija y seguimiento de vuelo.</p>
+  <p class="muted">Desde 20€</p>
+  <button class="btn-outline" onclick="window.location.href='tarifa_fija.html'">
+    Reservar traslado
+  </button>
+</article>
+
+<article class="service-card" data-type="accessible">
+  <img src="wheelchair.jpg" alt="Taxi accesible DonostiGo">
+  <h2>Viaje Accesible</h2>
+  <p>Taxis adaptados para personas con movilidad reducida.</p>
+  <p class="muted">Solicitar con antelación</p>
+  <button class="btn-outline" onclick="window.location.href='reserva_accesible.html'">
+    Solicitar
+  </button>
+</article>
+
+<article class="service-card" data-type="scheduled">
+  <img src="programar.jpg" alt="Taxi programado DonostiGo">
+  <h2>Viajes Programados</h2>
+  <p>Reserva servicios para tus desplazamientos urbanos.</p>
+  <p class="muted">Consulta tarifas</p>
+  <button class="btn-outline" onclick="window.location.href='taxi_programado.html'">
+    Reservar
+  </button>
+</article>
+    </section>
+    <!-- Botón flotante de chat con IA -->
+<div id="ai-chat-button">
+  💬
+</div>
+
+<!-- Ventana emergente del chat -->
+<div id="ai-chat-window">
+  <div id="ai-chat-header">
+    <span>Asistente DonostiGo</span>
+    <button id="ai-chat-close">&times;</button>
+  </div>
+  <div id="ai-chat-messages">
+    <div class="ai-message bot">👋 ¡Hola! Soy tu asistente DonostiGo. ¿En qué puedo ayudarte?</div>
+  </div>
+  <div id="ai-chat-input-area">
+    <input type="text" id="ai-chat-input" placeholder="Escribe tu mensaje..." />
+    <button id="ai-chat-send">➤</button>
+  </div>
+</div>
+
+  </main>
+
+  <!-- 🔹 FOOTER OSCURO Y MODERNO -->
+ <footer class="footer-dark">
+  <div class="footer-container">
+    <!-- LOGO -->
+    <div class="footer-col">
+      <h3 class="footer-logo">DonostiGo</h3>
+      <p>Soluciones de taxi en Donostia — transparencia y seguridad.</p>
+    </div>
+
+    <!-- COLUMNA 1 -->
+    <div class="footer-col">
+      <ul>
+        <li><a href="#">Servicios</a></li>
+        <li><a href="#">Precios</a></li>
+        <li><a href="#">Reservas</a></li>
+      </ul>
+    </div>
+
+    <!-- COLUMNA 2 -->
+    <div class="footer-col">
+      <ul>
+        <li><a href="#">Soporte</a></li>
+        <li><a href="#">Centro de ayuda</a></li>
+        <li><a href="política_privacidad.pdf" target="_blank">Política de privacidad</a></li>
+      </ul>
+    </div>
+
+    <!-- COLUMNA 3 -->
+    <div class="footer-col">
+      <ul>
+        <li><a href="#">Sobre nosotros</a></li>
+        <li><a href="#">Contacto</a></li>
+        <li><a href="#">Afiliados</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DIVISOR -->
+  <hr>
+
+  <!-- REDES SOCIALES -->
+  <div class="footer-social">
+    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" aria-label="Google"><i class="fab fa-google"></i></a>
+  </div>
+
+  <!-- COPYRIGHT -->
+  <p class="footer-copy">
+    © <span id="year"></span> DonostiGo. Todos los derechos reservados.
+  </p>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+
+  <script src="main.js" defer></script>
+  <script>
+const chatBtn = document.getElementById('ai-chat-button');
+const chatWindow = document.getElementById('ai-chat-window');
+const chatClose = document.getElementById('ai-chat-close');
+const chatMessages = document.getElementById('ai-chat-messages');
+const chatInput = document.getElementById('ai-chat-input');
+const chatSend = document.getElementById('ai-chat-send');
+
+// abrir/cerrar chat
+chatBtn.onclick = () => chatWindow.style.display = 'flex';
+chatClose.onclick = () => chatWindow.style.display = 'none';
+
+// enviar mensaje
+chatSend.onclick = sendMessage;
+chatInput.addEventListener("keypress", e => {
+  if (e.key === "Enter") sendMessage();
+});
+
+function sendMessage() {
+  const text = chatInput.value.trim();
+  if (!text) return;
+
+  // mensaje del usuario
+  const userMsg = document.createElement("div");
+  userMsg.className = "ai-message user";
+  userMsg.textContent = text;
+  chatMessages.appendChild(userMsg);
+
+  chatInput.value = "";
+
+  // respuesta del "bot" (simulada)
+  setTimeout(() => {
+    const botMsg = document.createElement("div");
+    botMsg.className = "ai-message bot";
+    botMsg.textContent = "🤖 Estoy aquí para ayudarte con tus reservas y servicios DonostiGo.";
+    chatMessages.appendChild(botMsg);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }, 700);
+}
+</script>
+
+<script>
+  const navToggle = document.getElementById("navToggle");
+  const navList = document.getElementById("primaryNav");
+
+  navToggle.addEventListener("click", () => {
+    const isVisible = navList.getAttribute("data-visible") === "true";
+
+    navList.setAttribute("data-visible", !isVisible);
+    navToggle.setAttribute("aria-expanded", !isVisible);
+  });
+</script>
+</body>
+</html>
